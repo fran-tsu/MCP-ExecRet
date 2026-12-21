@@ -118,6 +118,8 @@ def main():
             raise ValueError(f"Invalid accepted task {row['query_id']}")
         tasks.append(redact({key: row[key] for key in TASK_FIELDS if key in row}))
     queries = [redact(row) for row in read_rows(args.queries)]
+    for row in queries:
+        row.pop("exec_verified", None)
     validate(tools, tasks, queries)
     for path, rows in zip(outputs, (tools, tasks, queries)):
         write_rows(path, rows)
