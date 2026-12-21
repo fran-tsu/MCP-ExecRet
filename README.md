@@ -9,7 +9,7 @@ All three files use UTF-8 JSON Lines. Use `queries.jsonl` as the query set and `
 | File | Records | Contents |
 | --- | ---: | --- |
 | [data/tools.jsonl](data/tools.jsonl) | 36,487 | Repository URL, server and tool names, descriptions, input schema, and tool ID |
-| [data/tasks.jsonl](data/tasks.jsonl) | 7,688 | Executed request, source tool label, completion criteria, recorded arguments, utility score, construction cohort, and label source |
+| [data/tasks.jsonl](data/tasks.jsonl) | 7,688 | Task ID, executed request, source tool ID, ground-truth tool IDs, recorded arguments, and completion criteria |
 | [data/queries.jsonl](data/queries.jsonl) | 38,440 | Query ID, task group ID, style, query text, and source tool label |
 
 

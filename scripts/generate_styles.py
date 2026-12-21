@@ -1,4 +1,4 @@
-"""Generate four HumanMCP-inspired variants per Node main query."""
+
 
 import argparse
 from collections import Counter, defaultdict
