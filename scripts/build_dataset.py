@@ -10,8 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STYLES = {"main", "problem_oriented", "goal_oriented", "category_aware", "function_specific"}
 TASK_FIELDS = (
     "query_id", "tool_id", "gt_tool_ids", "task", "verified_args", "key_points",
-    "util", "exec_verified", "cohort", "label_source", "programmatic_verified",
-    "human_reviewed",
+    "util", "cohort", "label_source",
 )
 LOCAL_PATH = re.compile(
     r"(?<![A-Z0-9_])[A-Z]:[\\/]+(?:ClaudeCodeProject[\\/]+DS(?:[\\/]+node_verified_dataset)?"
@@ -89,7 +88,7 @@ def validate(tools, tasks, queries):
             raise ValueError(f"Incomplete query group {group_id}")
         if any(row["source_main_query_id"] != group["main"]["query_id"] for row in group.values()):
             raise ValueError(f"Inconsistent main query link for {group_id}")
-        if task["exec_verified"] is not True or task["util"] != 1 or task["gt_tool_ids"] != [task["tool_id"]]:
+        if task["util"] != 1 or task["gt_tool_ids"] != [task["tool_id"]]:
             raise ValueError(f"Invalid accepted task {group_id}")
     print(f"{len(tools):,} tools, {len(tasks):,} tasks, {len(queries):,} queries")
     print(dict(sorted(Counter(row["query_type"] for row in queries).items())))
@@ -112,8 +111,12 @@ def main():
         return
 
     tools = [redact(row) for row in read_rows(args.tools)]
-    tasks = [redact({key: row[key] for key in TASK_FIELDS if key in row})
-             for row in read_rows(args.tasks)]
+    tasks = []
+    for row in read_rows(args.tasks):
+        # Check the execution flag when supplied by construction outputs, before dropping it.
+        if "exec_verified" in row and row["exec_verified"] is not True:
+            raise ValueError(f"Invalid accepted task {row['query_id']}")
+        tasks.append(redact({key: row[key] for key in TASK_FIELDS if key in row}))
     queries = [redact(row) for row in read_rows(args.queries)]
     validate(tools, tasks, queries)
     for path, rows in zip(outputs, (tools, tasks, queries)):

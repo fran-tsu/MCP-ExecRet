@@ -9,10 +9,10 @@ All three files use UTF-8 JSON Lines. Use `queries.jsonl` as the query set and `
 | File | Records | Contents |
 | --- | ---: | --- |
 | [data/tools.jsonl](data/tools.jsonl) | 36,487 | Repository URL, server and tool names, descriptions, input schema, and tool ID |
-| [data/tasks.jsonl](data/tasks.jsonl) | 7,688 | Executed request, source tool label, completion criteria, recorded arguments, acceptance flags, and construction cohort |
+| [data/tasks.jsonl](data/tasks.jsonl) | 7,688 | Executed request, source tool label, completion criteria, recorded arguments, utility score, construction cohort, and label source |
 | [data/queries.jsonl](data/queries.jsonl) | 38,440 | Query ID, task group ID, style, query text, and source tool label |
 
-The `query_type` values are `main`, `problem_oriented`, `goal_oriented`, `category_aware`, and `function_specific`. Each query group inherits the `gt_tool_ids` label from the tool that completed the original task. Other tools may also satisfy the request. The task's `exec_verified` flag applies to the original request and recorded call. For 6,294 tasks, the original request passed. For 1,381, an execution-informed revision passed. The remaining 13 came from the random pilot.
+The `query_type` values are `main`, `problem_oriented`, `goal_oriented`, `category_aware`, and `function_specific`. Each query group inherits the `gt_tool_ids` label from the tool that completed the original task. Other tools may also satisfy the request. Execution verification applies to the accepted task and its recorded call. For 6,294 tasks, the original request passed. For 1,381, an execution-informed revision passed. The remaining 13 came from the random pilot.
 
 The public export replaces project-specific paths and directory names with benchmark placeholders and credential-shaped strings with `[REDACTED_TOKEN]`. It preserves task, query, and tool IDs. The exported text and arguments can differ from the frozen evaluation inputs wherever these substitutions apply. The task file contains the recorded acceptance decisions and selected provenance fields. Independent regrading requires the historical tool responses and fixtures.
 
